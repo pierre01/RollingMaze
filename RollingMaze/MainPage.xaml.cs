@@ -257,12 +257,10 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        // Profiles alter how strongly tilt accelerates the ball, how quickly it
-        // loses speed, and how much energy remains after touching a wall.
         SKPoint tilt = _tilt;
         _velocity.X += tilt.X * _ball.Acceleration * dt;
         _velocity.Y += tilt.Y * _ball.Acceleration * dt;
-        float drag = MathF.Exp(-_ball.Drag * Math.Max(0f, SurfaceFriction) * dt);
+        float drag = MathF.Exp(-_ball.RollingResistance * Math.Max(0f, SurfaceFriction) * dt);
         _velocity.X *= drag;
         _velocity.Y *= drag;
 
@@ -372,7 +370,7 @@ public partial class MainPage : ContentPage
         if (_ball is null || _won || _falling || _ballHeight > 3f)
             return;
 
-        _verticalVelocity = 440f;
+        _verticalVelocity = _ball.KnockLaunchSpeed;
         _landingEffect = 0f;
         GameCanvas.InvalidateSurface();
     }
@@ -400,7 +398,7 @@ public partial class MainPage : ContentPage
 
             float proximity = 1f - ((distance - BlackHoleEventHorizon) /
                 (BlackHoleInfluenceRadius - BlackHoleEventHorizon));
-            float acceleration = BlackHoleGravity * proximity * proximity * _ball.BlackHoleSusceptibility;
+            float acceleration = BlackHoleGravity * proximity * proximity * _ball.BlackHolePull;
             _velocity.X += (dx / distance) * acceleration * dt;
             _velocity.Y += (dy / distance) * acceleration * dt;
         }
@@ -976,23 +974,6 @@ public partial class MainPage : ContentPage
             new(new(0.00, 0.89), new(0.82, 0.89))
         ]
     };
-}
-
-internal sealed record BallProfile(
-    string Name, int ScoreValue, float Acceleration, float Drag, float Restitution, float MaxSpeed, float BlackHoleSusceptibility,
-    SKColor Highlight, SKColor BaseColor, SKColor Shadow)
-{
-    // Higher acceleration makes short, quick tilts register immediately. The
-    // increased drag sheds old momentum sooner while retaining the material
-    // progression: wood grips most, silver is balanced, and gold carries furthest.
-    public static BallProfile Wood { get; } = new("Wood", 1, 1080f, 7.0f, 0.28f, 650f, 1.25f,
-        new SKColor(225, 169, 91), new SKColor(145, 82, 40), new SKColor(70, 36, 21));
-
-    public static BallProfile Silver { get; } = new("Silver", 2, 1280f, 4.0f, 0.52f, 850f, 0.75f,
-        new SKColor(250, 253, 255), new SKColor(150, 164, 170), new SKColor(56, 65, 70));
-
-    public static BallProfile Gold { get; } = new("Gold", 3, 980f, 2.2f, 0.38f, 950f, 0.42f,
-        new SKColor(255, 240, 142), new SKColor(211, 158, 34), new SKColor(100, 64, 8));
 }
 
 internal readonly record struct MazeWall(SKPoint Start, SKPoint End);

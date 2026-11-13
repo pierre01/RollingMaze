@@ -56,7 +56,7 @@
                     <Button Grid.Column="2" Text="🟡&#10;GOLD" StyleClass="BallChoice" Clicked="OnGoldClicked" />
                 </Grid>
 
-                <Label Text="WOOD  •  light &amp; grippy     SILVER  •  balanced     GOLD  •  heavy &amp; slick"
+                <Label Text="WOOD  •  light &amp; bouncy     SILVER  •  balanced     GOLD  •  heavy &amp; steady"
                        TextColor="#819087" FontSize="11" HorizontalTextAlignment="Center" />
                 <Label Text="Tilt to roll and knock behind the device to bounce. On desktop, drag anywhere to tilt."
                        TextColor="#C3CEC7" FontSize="13" HorizontalTextAlignment="Center" Margin="0,8,0,0" />

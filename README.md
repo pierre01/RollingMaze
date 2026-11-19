@@ -1,5 +1,7 @@
 # RollingMaze
 
+Build with the .NET 11 SDK and the .NET MAUI 11 workload. The app targets Android, iOS, Mac Catalyst, and Windows; the WPF maze designer requires Windows. Minimum app platforms are Android 7.0 (API 24), iOS 15.0, Mac Catalyst 17.0, and Windows 10 version 1809.
+
 The rolling maze is a simple game where the player controls a ball that rolls through a maze. The goal is to reach the end of the maze while avoiding obstacles.
 the Game rurns on the **MAUI** APP Main Screen. 
 It is designed for phones, or tablets that support accelerometers not desktops.
